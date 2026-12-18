@@ -109,9 +109,10 @@ nav a:hover,nav a:focus-visible{background:linear-gradient(135deg,var(--sf),var(
 .btn:hover{opacity:.92;transform:translateY(-1px)}
 .btn.sec{background:var(--mr);color:#FFE9B8;border:1px solid var(--gd)}
 .cp{display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;min-width:34px;height:32px;line-height:1}
-.map-t{color:var(--mr)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .map-t{color:#FFD98A}}:root[data-theme=dark] .map-t{color:#FFD98A}
-.map-wrap{width:100%;height:320px;border-radius:10px;overflow:hidden;border:2px solid var(--bd);margin-top:10px;background:var(--cr)}
-.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+.map-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.map-t{color:var(--mr);padding:14px 16px 10px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .map-t{color:#FFD98A}}:root[data-theme=dark] .map-t{color:#FFD98A}
+.map-wrap{width:100%;flex:1;min-height:360px;border-top:1px solid var(--bd);background:var(--cr)}
+.map-wrap iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
 .fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:16;display:flex;flex-direction:column;align-items:center;gap:10px}
 .fab a,.fab button{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;box-shadow:0 4px 14px #0004;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
 .fab a:hover,.fab button:hover{transform:scale(1.08);box-shadow:0 6px 18px #0005}
@@ -199,10 +200,10 @@ nav a:hover,nav a:focus-visible{background:linear-gradient(135deg,var(--sf),var(
     <button class="btn sec" data-zoom="images/route-map.jpg" data-k="route_btn"></button>
   </div>
 </div>
-<div class="card">
+<div class="card map-card">
   <h3 data-k="map_t" class="map-t"></h3>
   <div class="map-wrap">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.90712693444!2d75.87039847507673!3d12.977791687337987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba52f0009ff1725%3A0x8c09c6eb1645526b!2z4LKX4LOK4LKz4LKX4LOK4LKC4LKh4LOGIOCyleCysuCzjeCysuCzgSDgsq7gsqAgKEdvbGFnb25kZSBLYWxsdW1hdGEp!5e0!3m2!1sen!2sin!4v1797608198602!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d75.87039847507673!3d12.977791687337987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba52f0009ff1725%3A0x8c09c6eb1645526b!2z4LKX4LOK4LKz4LKX4LOK4LKC4LKh4LOGIOCyleCysuCzjeCysuCzgSDgsq7gsqAgKEdvbGFnb25kZSBLYWxsdW1hdGEp!5e0!3m2!1sen!2sin!4v1797608198602!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 </div>
 </div></section>
