@@ -139,7 +139,7 @@ nav a:hover,nav a:focus-visible{background:linear-gradient(135deg,var(--sf),var(
 
 <section id="fo"><h2 data-k="n3"></h2><p class="sub" data-k="fo_s"></p><div class="g w"><figure><img class="zoom" src="images/founder.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/founder1.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/founder2.jpeg" loading="lazy" decoding="async" alt=""></figure></div></section>
 
-<section id="ga"><h2 data-k="n4"></h2><p class="sub" data-k="ga_s"></p><div class="g w"><figure><img class="zoom" src="images/old-swamiji-photos.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/old-swamiji-photos1.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/old-swamiji-photos2.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/old-swamiji-photos3.jpeg" loading="lazy" decoding="async" alt=""></figure></div></section>
+<section id="ga"><h2 data-k="n4"></h2><p class="sub" data-k="ga_s"></p><div class="marquee"><div class="marquee-track" style="animation-duration:26s"><figure><img class="zoom" src="images/old-swamiji-photos.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/old-swamiji-photos1.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/old-swamiji-photos2.jpeg" loading="lazy" decoding="async" alt=""></figure><figure><img class="zoom" src="images/old-swamiji-photos3.jpeg" loading="lazy" decoding="async" alt=""></figure></div></div></section>
 
 <section id="now"><h2 data-k="n5"></h2><p class="sub" data-k="now_s"></p><div class="g w">
 <figure><img class="zoom" src="images/current-mutt-photos2.jpeg" loading="lazy" decoding="async" alt=""><figcaption data-k="c1"></figcaption></figure>
@@ -241,12 +241,12 @@ f1:"गद्दिगे व देवस्थान: 6,298 वर्ग फ�
 don_s:"मठ के विकास के लिए आपकी सेवा",b1:"खाताधारक का नाम",b2:"बचत खाता संख्या",b3:"IFSC कोड",b4:"बैंक",b4v:"कर्नाटक बैंक",b5:"शाखा",b5v:"बेलगोडु",copy:"कॉपी",copied:"कॉपी हुआ ✓",don_n:"दान के बाद रसीद के लिए कृपया मठ ट्रस्ट से संपर्क करें.",n8:"स्थान एवं संपर्क",tax_t:"आयकर अधिनियम धारा 80G कर छूट",tax_d:"श्री गोलगोंडे कल्लुमठ अभिवृद्धि सेवा ट्रस्ट को दिए गए दान पर आयकर अधिनियम की धारा 80G के अंतर्गत कर छूट (रीबेट) उपलब्ध है। दान के बाद आधिकारिक 80G रसीद के लिए कृपया मठ ट्रस्ट से संपर्क करें।",loc_s:"मठ पधारें और संपर्क करें",addr_l:"पता",ph_l:"फ़ोन नंबर",em_l:"ईमेल",call_btn:"कॉल करें",em_btn:"ईमेल भेजें",map_btn:"गूगल मैप्स में खोलें",route_btn:"पहुंच मार्ग नक्शा",map_t:"मठ का स्थान (गूगल मैप)",plan_pdf:"पूर्ण योजना PDF (12 पृष्ठ)",pan_l:"ट्रस्ट PAN नंबर",pan_v:"PAN देखें"}};
 function setL(l){document.documentElement.lang=l;document.querySelectorAll('[data-k]').forEach(e=>{e.textContent=T[l][e.dataset.k]||T.en[e.dataset.k]});document.querySelectorAll('.lb button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('l',l)}catch(e){}}
 document.querySelectorAll('.lb button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
-const mq=document.querySelector('.marquee'),mqt=document.querySelector('.marquee-track');
-if(mq&&mqt){
+document.querySelectorAll('.marquee').forEach(mq=>{
+  const mqt=mq.querySelector('.marquee-track');if(!mqt)return;
   [...mqt.children].forEach(c=>{const cl=c.cloneNode(true);cl.setAttribute('aria-hidden','true');mqt.appendChild(cl)});
   let mt;mq.addEventListener('touchstart',()=>{clearTimeout(mt);mq.classList.add('paused')},{passive:true});
   mq.addEventListener('touchend',()=>{mt=setTimeout(()=>mq.classList.remove('paused'),2500)},{passive:true});
-}
+});
 let L='kn';try{L=localStorage.getItem('l')||'kn'}catch(e){}if(!T[L])L='kn';setL(L);
 const cpI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',okI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 document.querySelectorAll('[data-copy]').forEach(b=>{b.innerHTML=cpI;b.onclick=()=>{const done=()=>{b.innerHTML=okI;setTimeout(()=>{b.innerHTML=cpI},1500)};try{navigator.clipboard.writeText(b.dataset.copy).then(done,done)}catch(e){done()}}});
