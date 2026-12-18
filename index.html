@@ -39,10 +39,13 @@ h2{font-size:26px;text-align:center;color:var(--mr);margin-bottom:4px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}
 .g.w{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
 figure{margin:0;background:var(--cd);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
-figure img{width:100%;height:190px;object-fit:cover;object-position:center 22%;display:block;cursor:zoom-in}.g.w figure img{height:200px}.plan-map img{object-fit:contain;background:#fff;padding:4px}.plan-sub{text-align:center;color:var(--mr);margin:24px 0 12px;font-size:19px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plan-sub{color:#FFD98A}}:root[data-theme=dark] .plan-sub{color:#FFD98A}
+figure img{width:100%;height:190px;object-fit:cover;object-position:center 22%;display:block;cursor:zoom-in}.g.w figure img{height:200px}#fo figure img{height:280px;object-fit:contain;object-position:center;background:var(--cr);padding:4px}.plan-map img{object-fit:contain;background:#fff;padding:4px}.plan-sub{text-align:center;color:var(--mr);margin:24px 0 12px;font-size:19px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plan-sub{color:#FFD98A}}:root[data-theme=dark] .plan-sub{color:#FFD98A}
 figcaption{padding:6px 8px;font-size:13px;text-align:center}
 .inv{max-width:420px;display:block;margin:16px auto 0;width:100%;border-radius:10px;border:3px solid var(--gd);cursor:zoom-in}
 ul{padding-left:20px;margin:8px 0}
+.bk{background:linear-gradient(135deg,rgba(255,251,240,.52),rgba(255,244,220,.66)),url("images/basavanna-bg.jpg") center/cover no-repeat}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bk{background:linear-gradient(135deg,rgba(58,22,18,.86),rgba(42,15,12,.9)),url("images/basavanna-bg.jpg") center/cover no-repeat}}
+:root[data-theme=dark] .bk{background:linear-gradient(135deg,rgba(58,22,18,.86),rgba(42,15,12,.9)),url("images/basavanna-bg.jpg") center/cover no-repeat}
 .bk dl{margin:0;display:grid;gap:8px}.bk dt{font-size:13px;color:var(--rd);margin-top:4px}.bk dd{margin:0;font-weight:700;font-size:18px;word-break:break-all;display:flex;justify-content:space-between;gap:8px;align-items:center}
 @media(prefers-color-scheme:dark){.bk dt{color:#FFB070}}
 .bk button{background:var(--sf);color:#fff;border:0;border-radius:8px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;flex:none}
@@ -69,8 +72,9 @@ body.ready .hero>*:nth-child(4){animation-delay:.30s}
 body.ready .hero>*:nth-child(5){animation-delay:.38s}
 body.ready .hero>*:nth-child(6){animation-delay:.45s}
 body.ready .hero>*:nth-child(7){animation-delay:.52s}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
-.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(34px) scale(.975);filter:blur(2px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),filter .7s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+#spb{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;z-index:25;background:linear-gradient(90deg,#FFD98A,var(--sf));pointer-events:none;transition:width .08s linear}
 .card{transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px #7a1f1a28}
 figure img{transition:transform .35s ease}
@@ -116,8 +120,8 @@ nav a:hover,nav a:focus-visible{background:linear-gradient(135deg,var(--sf),var(
 #topBtn.show{display:inline-flex}
 #lbx{animation:fadeLbx .2s ease}
 @keyframes fadeLbx{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none!important}}
-</style></head><body>
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important;filter:none!important}.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none!important}}
+</style></head><body><div id="spb" aria-hidden="true"></div>
 <div id="ldr" aria-hidden="true"><div class="lom">ॐ</div><div class="ltxt">ಶ್ರೀ ಗೊಳಗೊಂಡೆ ಕಲ್ಲುಮಠ</div><div class="lbar"></div></div>
 <div class="hero"><div class="lb"><button data-l="kn">ಕನ್ನಡ</button><button data-l="en">English</button><button data-l="hi">हिन्दी</button></div><small>॥ ಓಂ ಶ್ರೀ ಗುರು ಬಸವಲಿಂಗಾಯ ನಮಃ ॥</small><div class="om">ॐ</div><h1 data-k="name"></h1><div class="vib"></div><div data-k="loc"></div><small data-k="trust"></small></div>
 <nav><a href="#inv" data-k="n1"></a><a href="#sw" data-k="n2"></a><a href="#fo" data-k="n3"></a><a href="#ga" data-k="n4"></a><a href="#now" data-k="n5"></a><a href="#plan" data-k="n6"></a><a href="#don" data-k="n7"></a><a href="#loc" data-k="n8"></a></nav>
@@ -259,16 +263,18 @@ lbx.onclick=()=>lbx.style.display='none';
 const ldr=document.getElementById('ldr');
 function doneLoad(){if(ldr)ldr.classList.add('hide');document.body.classList.add('ready')}
 if(document.readyState==='complete'){setTimeout(doneLoad,220)}else{window.addEventListener('load',()=>setTimeout(doneLoad,220));setTimeout(doneLoad,900)}
-const rvs=document.querySelectorAll('section h2,section .sub,.card,.g figure');
+const rvs=document.querySelectorAll('section h2,section .sub,.dv,.marquee,.card,.g figure');
 if('IntersectionObserver' in window){
-  rvs.forEach(el=>el.classList.add('rv'));
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.04,rootMargin:'0px 0px -20px 0px'});
+  rvs.forEach((el,i)=>{el.classList.add('rv');if(el.matches('.card,.g figure'))el.style.transitionDelay=((i%4)*65)+'ms'});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.06,rootMargin:'0px 0px -36px 0px'});
   rvs.forEach(el=>io.observe(el));
 }
-const topBtn=document.getElementById('topBtn');
-if(topBtn){
-  window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>400),{passive:true});
-  topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const topBtn=document.getElementById('topBtn'),spb=document.getElementById('spb');
+function onScr(){
+  if(topBtn)topBtn.classList.toggle('show',window.scrollY>400);
+  if(spb){const h=document.documentElement.scrollHeight-window.innerHeight;spb.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%'}
 }
+window.addEventListener('scroll',onScr,{passive:true});onScr();
+if(topBtn)topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lbx)lbx.style.display='none'});
 </script></body></html>
